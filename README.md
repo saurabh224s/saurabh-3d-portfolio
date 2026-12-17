@@ -1,27 +1,34 @@
 # Saurabh Ingale — 3D Developer Portfolio
 
-A dark, cinematic portfolio built with Next.js 14, TypeScript, React Three Fiber, Three.js, Framer Motion, GSAP, and Tailwind CSS. The visual language uses original procedural 3D geometry, CSS-generated project artwork, electric blue/purple light, and restrained editorial typography.
+A dark, cinematic portfolio built with Next.js 16, React 19, TypeScript, React Three Fiber 9, Three.js, Framer Motion, GSAP, and Tailwind CSS. Original procedural 3D geometry and CSS-built project artwork create an electric blue/purple visual identity.
 
 ## Run locally
 
-- Node.js 18.17+
+- Node.js 20.9+
 - `npm install`
-- Copy `.env.example` to `.env.local` and configure Resend to enable email delivery.
 - `npm run dev`
 
 ## Contact delivery
 
-The form posts to `/api/contact`, validates input with Zod, and sends through Resend. Configure `RESEND_API_KEY`, `CONTACT_EMAIL`, and a verified `RESEND_FROM_EMAIL`. Without these values, the endpoint returns a clear configuration message and the page provides a direct email fallback.
+The form posts to `/api/contact`, validates input with Zod, and sends through Resend. Copy `.env.example` to `.env.local` and configure `RESEND_API_KEY`, `CONTACT_EMAIL`, and a verified `RESEND_FROM_EMAIL`. Without these values, the endpoint returns a clear configuration message and the page provides a direct email fallback.
+
+## Verification
+
+- `npm run typecheck`
+- `npm run build`
+- `npm audit`
+
+A GitHub Actions workflow runs type-checking and a production build on pushes and pull requests to `main`.
 
 ## Personalize before launch
 
-- Review `lib/content.ts` and add verified education details and any formal employment/internship history. No unverified qualifications are presented as facts.
-- Replace the project descriptions or add screenshots/demos as desired.
+- Review `lib/content.ts` and add verified education details and formal employment/internship history. No unverified qualifications are presented as facts.
+- Replace project descriptions or add screenshots/demos as desired.
 - Update the canonical URL in `app/layout.tsx` if your final domain differs.
 
-## Checks & deployment
+## Vercel
 
-`npm run typecheck` and `npm run build` are the local verification commands. Import this repository into Vercel; framework preset: Next.js. Add the three Resend environment variables in Project Settings → Environment Variables before enabling contact email. The app is designed for Vercel Node.js runtime and requires no custom server.
+Import the repository into Vercel with the Next.js framework preset. The root directory is the repository root. Add the three Resend environment variables to Vercel's Production, Preview, and Development environments before enabling contact email.
 
 ## Project sources
 
