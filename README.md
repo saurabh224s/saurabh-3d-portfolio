@@ -1,6 +1,6 @@
 # Saurabh Ingale — 3D Developer Portfolio
 
-A dark, cinematic portfolio built with Next.js 14, TypeScript, React Three Fiber, Three.js, Framer Motion, GSAP-ready architecture, and Tailwind CSS. The visual language uses original procedural 3D geometry, CSS-generated project artwork, electric blue/purple light, and restrained editorial typography.
+A dark, cinematic portfolio built with Next.js 14, TypeScript, React Three Fiber, Three.js, Framer Motion, GSAP, and Tailwind CSS. The visual language uses original procedural 3D geometry, CSS-generated project artwork, electric blue/purple light, and restrained editorial typography.
 
 ## Run locally
 
