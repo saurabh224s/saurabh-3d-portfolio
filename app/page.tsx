@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
+import gsap from "gsap";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Sparkles, Code2, Layers3, BrainCircuit, Menu } from "lucide-react";
 import { projects, skills, experience, education } from "@/lib/content";
 import ContactForm from "@/components/contact-form";
@@ -13,6 +14,14 @@ const reveal = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, tra
 export default function Home() {
   const reduce = useReducedMotion();
   const progress = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(".hero .eyebrow", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .8, delay: .12, ease: "power3.out" });
+      gsap.fromTo(".hero-visual .visual-label", { opacity: 0 }, { opacity: 1, duration: 1, delay: .55, stagger: .18 });
+    });
+    return () => ctx.revert();
+  }, []);
   useEffect(() => {
     const update = () => { const max = document.documentElement.scrollHeight - window.innerHeight; if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`; };
     window.addEventListener("scroll", update, { passive: true }); update(); return () => window.removeEventListener("scroll", update);
